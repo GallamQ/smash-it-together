@@ -1,0 +1,50 @@
+<div class="menu">
+    <div class="menu-item-top-left" (mouseover)="updateMiddleBoxShaddow('#e72603'); updateHoveredElement('top-left')"
+        (mouseout)="resetMiddleBoxShadow();resetHoveredElement()">
+        <div class="smash"></div>
+    </div>
+
+
+
+    <div class="menu-item-top-right" (mouseover)="updateMiddleBoxShaddow('#0068db'); updateHoveredElement('top-right')"
+        (mouseout)="resetMiddleBoxShadow(); resetHoveredElement()">
+        <div class="historic"></div>
+    </div>
+
+
+
+    <div class="menu-item-bottom-left" (mouseover)="updateMiddleBoxShaddow('#009f35'); updateHoveredElement('bottom-left')"
+        (mouseout)="resetMiddleBoxShadow(); resetHoveredElement()"
+        (click)="navigateToPlayersList()">
+        <div class="players">
+            <i class="fas fa-users"></i>
+            <h2>Joueurs</h2>
+        </div>
+    </div>
+
+
+
+    <div class="menu-item-bottom-right" (mouseover)="updateMiddleBoxShaddow('#ed9c19'); updateHoveredElement('bottom-right')"
+        (mouseout)="resetMiddleBoxShadow(); resetHoveredElement()">
+        <div class="tbd"></div>
+    </div>
+
+
+    <div class="menu-item-middle-wrapper">
+        <div class="menu-item-middle" [ngStyle]="{ 'border': 'solid 5px ' + middleBoxBorder }">
+            <div class="quarter quarter-top-left"></div>
+            <div class="quarter quarter-top-right"></div>
+            <div class="quarter quarter-bottom-left"></div>
+            <div class="quarter quarter-bottom-right"></div>
+            <div class="circle" [ngClass]="{
+              'animate-top-left': hoveredElement === 'top-left' && isAnimating,
+              'animate-top-right': hoveredElement === 'top-right' && isAnimating,
+              'animate-bottom-left': hoveredElement === 'bottom-left' && isAnimating,
+              'animate-bottom-right': hoveredElement === 'bottom-right' && isAnimating
+            }">
+            </div>
+        </div>
+    </div>
+
+    <app-footer [dynamicText]="footerText"></app-footer>
+</div>

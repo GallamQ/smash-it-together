@@ -1,0 +1,18 @@
+<div class="players-list">
+    <div class="home-button" (click)="navigateToHome()">
+        <p>&#8617;</p>
+    </div>
+
+    <h1>Liste des joueurs</h1>
+
+    <div class="create-player" (click)="navigateToCreatePlayer()">
+        <p>Nouveau joueur</p>
+    </div>
+    <ul>
+        @for (player of players; track player.id) {
+            <li>
+                <a (click)="navigateToPlayerStats(player.id)">{{ player.username }}</a>
+            </li>
+        }
+    </ul>
+</div>

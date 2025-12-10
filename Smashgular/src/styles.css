@@ -1,0 +1,50 @@
+@import 'normalize.css';
+
+@font-face {
+    font-family: "Ubuntu";
+    src: url("/fonts/UbuntuSansMono-VariableFont_wght.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "speGothic";
+    src: url("/fonts/SpecialGothic-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: "Roboto";
+    src: url("/fonts/RobotoCondensed-VariableFont_wght.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+header {
+    height: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    color: white;
+}
+
+app-footer {
+    height: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    color: white;
+    position: sticky;
+    bottom:0;
+}
+
+
+app-footer p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 2em;
+}

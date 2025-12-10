@@ -1,0 +1,57 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.player-stats {
+    min-height: 90vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    height: 100px;
+    width: 600px;
+    background-color: #18609d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 200px;
+    color: white;
+    font-family: 'Roboto';
+    margin-top: 0.5em;
+    font-size: 3em;
+}
+
+.home-button {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    top: -60px;
+    left: -5px;
+    height: 150px;
+    width: 100px;
+    background-color: #18609d;
+    transform: rotate(20deg);
+    border: solid 2px #063963;
+}
+
+.home-button:hover {
+    transform: scale(1.1) rotate(20deg);
+    background-color: #588EBA;
+}
+
+.home-button p {
+    font-size: 5em;
+    color: #588EBA;
+    cursor: pointer;
+}
+
+.home-button:hover p {
+    font-size: 5.2em;
+    color: #ffd237;
+}

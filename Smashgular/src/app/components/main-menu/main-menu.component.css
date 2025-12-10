@@ -1,0 +1,419 @@
+/* ! MENU: ZONE DE TRAVAIL ! */
+
+.menu {
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    background-color: black;
+}
+
+
+
+/* ! MENU: ÉLÉMENTS SUPÉRIEURS - BOUTONS ! */
+
+.menu-item-top-left,
+.menu-item-top-right {
+    height: 45vh;
+    width: 50vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    cursor: pointer;
+}
+
+
+
+/* ! MENU: ÉLÉMENT CENTRAL - BULLE ! */
+
+.menu-item-middle-wrapper {
+    height: 400px;
+    width: 400px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    z-index: 10;
+    border-radius: 50%;
+}
+
+
+
+.menu-item-middle {
+    height: 400px;
+    width: 400px;
+    position: relative;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+
+/* - BULLE: QUARTS DYNAMIQUES - */
+
+.quarter {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border-radius: 50%;
+    transform: scale(1);
+    z-index: 1;
+}
+
+
+
+/* ? QUART SUPÉRIEUR GAUCHE ? */
+
+@keyframes scale-animation-top-left {
+    from {
+        transform: scale(1) translate(0, 0);
+    }
+    to {
+        transform: scale(1.2) translate(-4.5px, -4.5px);
+    }
+}
+
+
+
+.quarter-top-left {
+    top: 0;
+    left: 0;
+    background-color: white;
+    clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%);
+    transform: scale(1) translate(0, 0);
+}
+
+
+
+.menu-item-top-left:hover ~ .menu-item-middle-wrapper .quarter-top-left {
+    animation: scale-animation-top-left 0.3s ease forwards;
+}
+
+
+
+/* ? QUART SUPÉRIEUR DROIT ? */
+
+@keyframes scale-animation-top-right {
+    from {
+        transform: scale(1) translate(0, 0);
+    }
+    to {
+        transform: scale(1.2) translate(4.5px, -4.5px);
+    }
+}
+
+
+
+.quarter-top-right {
+    top: 0;
+    left: 0;
+    background-color: white;
+    clip-path: polygon(50% 0, 100% 0, 100% 50%, 50% 50%);
+    transform: scale(1) translate(0, 0);
+}
+
+
+
+.menu-item-top-right:hover ~ .menu-item-middle-wrapper .quarter-top-right {
+    animation: scale-animation-top-right 0.3s ease forwards;
+}
+
+
+
+/* ? QUART INFÉRIEUR GAUCHE ? */
+
+@keyframes scale-animation-bottom-left {
+    from {
+        transform: scale(1) translate(0, 0);
+    }
+    to {
+        transform: scale(1.2) translate(-4.5px, 4.5px);
+    }
+}
+
+
+
+.quarter-bottom-left {
+    top: 0;
+    left: 0;
+    background-color: white;
+    clip-path: polygon(0 50%, 50% 50%, 50% 100%, 0 100%);
+    transform: scale(1) translate(0, 0);
+}
+
+
+
+.menu-item-bottom-left:hover ~ .menu-item-middle-wrapper .quarter-bottom-left {
+    animation: scale-animation-bottom-left 0.3s ease forwards;
+}
+
+
+
+/* ? QUART INFÉRIEUR DROIT ? */
+
+@keyframes scale-animation-bottom-right {
+    from {
+        transform: scale(1) translate(0, 0);
+    }
+    to {
+        transform: scale(1.2) translate(4.5px, 4.5px);
+    }
+}
+
+
+
+.quarter-bottom-right {
+    top: 0;
+    left: 0;
+    background-color: white;
+    clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
+    transform: scale(1) translate(0, 0);
+}
+
+
+
+.menu-item-bottom-right:hover ~ .menu-item-middle-wrapper .quarter-bottom-right {
+    animation: scale-animation-bottom-right 0.3s ease forwards;
+}
+
+
+
+/* ? CERLE IMG ? */
+
+.circle {
+    height: 90%;
+    width: 90%;
+    position: relative;
+    background-color: black;
+    border-radius: 50%;
+    z-index: 12;
+    transform: scale(0.8);
+
+}
+
+
+
+.circle.animate-top-left {
+    transition: transform 0.2s ease;
+    transform: scale(1);
+}
+
+
+
+.circle.animate-top-right {
+    transition: transform 0.2s ease;
+    transform: scale(1);
+}
+
+
+
+.circle.animate-bottom-left {
+    transition: transform 0.2s ease;
+    transform: scale(1);
+}
+
+
+
+.circle.animate-bottom-right {
+    transition: transform 0.2s ease;
+    transform: scale(1);
+}
+
+
+
+/* @keyframes scale-animation-circle {
+    from {
+        transform: scale(0.8);
+    }
+    to {
+        transform: scale(1);
+    }
+} */
+
+
+
+/* .menu-item-top-left:hover ~ .menu-item-middle-wrapper .circle,
+.menu-item-top-right:hover ~ .menu-item-middle-wrapper .circle,
+.menu-item-bottom-left:hover ~ .menu-item-middle-wrapper .circle,
+.menu-item-bottom-right:hover ~ .menu-item-middle-wrapper .circle {
+    animation: scale-animation-circle 0.3s ease forwards;
+} */
+
+
+
+/* ! MENU: ÉLÉMENTS INFÉRIEURS - BOUTONS ! */
+
+.menu-item-bottom-left,
+.menu-item-bottom-right {
+    height: 45vh;
+    width: 50vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* .menu-item-middle::before {
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(255, 255, 255);
+    border-radius: 50%;
+    transform: scale(1);
+    z-index: 1;
+} */
+
+/* .menu-item-top-left:hover ~ .menu-item-middle-wrapper .menu-item-middle::before {
+    clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%);
+    top: -5px;
+    left: -5px;
+    transform: scale(1.2);
+    transition: top 0.1s ease, left 0.1s ease, transform 0.3s ease;
+} */
+
+
+
+.menu-item-top-right:hover ~ .menu-item-middle-wrapper .menu-item-middle::before {
+    clip-path: polygon(50% 0, 100% 0, 100% 50%, 50% 50%);
+    top: -5.3px;
+    left: 5px;
+    transform: scale(1.2);
+    transition: top 0.1s ease, left 0.1s ease, transform 0.3s ease;
+}
+
+.menu-item-middle::after {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    border-radius: 50%;
+    padding: 5px;
+    /* background-image: conic-gradient(#e72603 0% 75%, white 75% 100%); */
+}
+
+
+
+
+.menu-item-top-left:hover,
+.menu-item-top-right:hover,
+.menu-item-bottom-left:hover,
+.menu-item-bottom-right:hover {
+    background-color: white;
+}
+
+
+
+.menu-item-top-left:hover {
+    box-sizing: border-box;
+    border: solid 5px #e72603;
+}
+
+
+
+.menu-item-top-right:hover {
+    box-shadow: inset 0 0 0 5px #0068db;
+}
+
+
+
+.menu-item-bottom-left:hover {
+    box-shadow: inset 0 0 0 5px #009f35;
+    .players h2 {
+        text-shadow: rgb(6, 5, 11) 4px 0px 0px, rgb(6, 5, 11) 3.87565px 0.989616px 0px, rgb(6, 5, 11) 3.51033px 1.9177px 0px, rgb(6, 5, 11) 2.92676px 2.72656px 0px, rgb(6, 5, 11) 2.16121px 3.36588px 0px, rgb(6, 5, 11) 1.26129px 3.79594px 0px, rgb(6, 5, 11) 0.282949px 3.98998px 0px, rgb(6, 5, 11) -0.712984px 3.93594px 0px, rgb(6, 5, 11) -1.66459px 3.63719px 0px, rgb(6, 5, 11) -2.51269px 3.11229px 0px, rgb(6, 5, 11) -3.20457px 2.39389px 0px, rgb(6, 5, 11) -3.69721px 1.52664px 0px, rgb(6, 5, 11) -3.95997px 0.56448px 0px, rgb(6, 5, 11) -3.97652px -0.432781px 0px, rgb(6, 5, 11) -3.74583px -1.40313px 0px, rgb(6, 5, 11) -3.28224px -2.28625px 0px, rgb(6, 5, 11) -2.61457px -3.02721px 0px, rgb(6, 5, 11) -1.78435px -3.57996px 0px, rgb(6, 5, 11) -0.843183px -3.91012px 0px, rgb(6, 5, 11) 0.150409px -3.99717px 0px, rgb(6, 5, 11) 1.13465px -3.8357px 0px, rgb(6, 5, 11) 2.04834px -3.43574px 0px, rgb(6, 5, 11) 2.83468px -2.82216px 0px, rgb(6, 5, 11) 3.44477px -2.03312px 0px, rgb(6, 5, 11) 3.84068px -1.11766px 0px, rgb(6, 5, 11) 3.9978px -0.132717px 0px, 5px 7px 0px rgba(6,5,11,1);
+    }
+    .fa-users {
+        text-shadow: 
+        0 0 5px #00DA00,
+        0 0 10px #00DA00,
+        0 0 15px rgba(0, 255, 0, 0.5);
+    }
+}
+
+
+
+.menu-item-bottom-right:hover {
+    box-shadow: inset 0 0 0 5px #ed9c19;
+}
+
+
+
+
+
+
+
+
+.smash {
+    height: 41vh;
+    width: 48vw;
+    background-color: #e72603;
+}
+
+
+
+.historic {
+    height: 41vh;
+    width: 48vw;
+    background-color: #0068db;
+}
+
+
+
+.players {
+    height: 41vh;
+    width: 48vw;
+    background-color: #009f35;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Roboto';
+    color: #fffaff;
+    i {
+        font-size: 10em;
+    }
+    h2 {
+        font-size: 8em;
+        margin: 0;
+        text-shadow: 4px 4px 2px rgba(6,5,11,0.7);
+    }
+}
+
+
+
+
+
+.tbd {
+    height: 41vh;
+    width: 48vw;
+    background-color: #ed9c19;
+}

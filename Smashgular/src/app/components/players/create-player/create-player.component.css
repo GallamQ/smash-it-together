@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    height: 100px;
+    width: 600px;
+    background-color: #18609d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 200px;
+    color: white;
+    font-family: 'Roboto';
+    margin-top: 0.5em;
+    font-size: 3em;
+}
+
+
+.create-player-form {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+form {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 1.5em;
+    margin: 1.5em 0;
+}
+
+
+
+
+.form-group {
+        display: flex;
+        align-items: center;
+        height: 130px;
+        width: 600px;
+        background-color: #d7dfe7;
+        border: solid 3px #2b3d42;
+        font-weight: bold;
+        font-family: 'Roboto';
+        color: #2b3d42;
+}
+
+.label-group {
+    height: 130px;
+    width: 350px;
+    display: flex;
+    align-items: center;
+    clip-path: polygon(0 0, 100% 0%, 80% 100%, 0 100%);
+    background-color: #2b3d42;
+}
+
+label {
+    color: white;
+    font-size: 2em;
+    padding-left: 0.8em;
+}
+
+
+
+
+.input-group {
+    height: 130px;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+input {
+    height: 2em;
+    width: 12em;
+    text-align: center;
+    color: #2b3d42;
+    margin-right: 1.5em;
+}
+
+.form-error-message {
+    height: 1.5em;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e72603;
+    font-size: 0.9em;
+    margin-top: 5em;
+    margin-right: 1.5em;
+}
+
+select {
+    height: 2em;
+    width: 12em;
+    margin-right: 1.5em;
+    text-align: center;
+    color: #2b3d42;
+}
+
+select option {
+    font-size: 1.2em;
+    padding: 0.5em;
+    background-color: #fffaff;
+    color: #2b3d42;
+    height: 6em;
+}
+
+
+button {
+    background-color: #ffd237;
+    font-size: 4em;
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 350px;
+    height: 130px;
+    border: solid 5px rgb(6, 5, 11);
+}
+
+
+button:disabled {
+    cursor: not-allowed;
+    border: solid 5px #06050b;
+}
+
+
+
+button:disabled .submit-group {
+    background-color: #947715;
+}
+
+
+.submit-left-part {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 122px;
+    width: 80px;
+    background-color: #06050b;
+}
+
+
+
+
+.submit-circle {
+    height: 50px;
+    width: 50px;
+    background-color: #ffd237;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+button:disabled .submit-circle {
+    background-color: #947715
+}
+
+
+.submit-circle i {
+    font-size: 0.6em;
+    color: #06050b;
+}
+
+
+.submit-right-part {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 122px;
+    width: 280px;
+    color: #947715;
+}
+
+button:disabled .submit-right-part {
+    background-color: #947715;
+    color: #443500;
+}
+
+
+.home-button {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    top: -60px;
+    left: -5px;
+    height: 150px;
+    width: 100px;
+    background-color: #18609d;
+    transform: rotate(20deg);
+    border: solid 2px #063963;
+}
+
+.home-button:hover {
+    transform: scale(1.1) rotate(20deg);
+    background-color: #588EBA;
+}
+
+.home-button p {
+    font-size: 5em;
+    color: #3ddc40;
+    cursor: pointer;
+}
+
+.home-button:hover p {
+    font-size: 5.2em;
+    color: #ffd237;
+}

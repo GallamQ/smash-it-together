@@ -1,0 +1,156 @@
+<div class="create-player-form">
+    <div class="home-button" (click)="navigateToPlayersList()">
+        <p>&#8617;</p>
+    </div>
+    <h1>Créer un nouveau joueur</h1>
+    <form [formGroup]="playerForm" (ngSubmit)="createPlayer()">
+        <!-- Champ Prénom -->
+        <div class="form-group">
+            <div class="label-group">
+                <label for="firstName">Prénom</label>
+            </div>
+            <div class="input-group">
+                <input id="firstName" type="text" formControlName="firstName" />
+                @if (playerForm.get('firstName')?.invalid && playerForm.get('firstName')?.touched) {
+                <div class="form-error-message">
+                    @if (playerForm.get('firstName')?.errors?.['required']) {
+                    <p>Le prénom est obligatoire !</p>
+                    }
+                    @if (playerForm.get('firstName')?.errors?.['minlength']) {
+                    <p>Le prénom doit contenir au moins 2 caractères !</p>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Champ Nom -->
+        <div class="form-group">
+            <div class="label-group">
+                <label for="lastName">Nom</label>
+            </div>
+            <div class="input-group">
+                <input id="lastName" type="text" formControlName="lastName" />
+                @if (playerForm.get('lastName')?.invalid && playerForm.get('lastName')?.touched) {
+                <div class="form-error-message">
+                    @if (playerForm.get('lastName')?.errors?.['required']) {
+                    <p>Le nom est obligatoire !</p>
+                    }
+                    @if (playerForm.get('lastName')?.errors?.['minlength']) {
+                    <p>Le nom doit contenir au moins 2 caractères !</p>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Champ Pseudo -->
+        <div class="form-group">
+            <div class="label-group">
+                <label for="username">Pseudo</label>
+            </div>
+            <div class="input-group">
+                <input id="username" type="text" formControlName="username" />
+                @if (playerForm.get('username')?.invalid && playerForm.get('username')?.touched) {
+                <div class="form-error-message">
+                    @if (playerForm.get('username')?.errors?.['required']) {
+                    <p>Le pseudo est obligatoire !</p>
+                    }
+                    @if (playerForm.get('username')?.errors?.['minlength']) {
+                    <p>Le pseudo doit contenir au moins 3 caractères !</p>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Champ Date de naissance -->
+        <div class="form-group">
+            <div class="label-group">
+                <label for="birthDate">Date de naissance</label>
+            </div>
+            <div class="input-group">
+                <input id="birthDate" type="date" formControlName="birthDate" />
+                @if (playerForm.get('birthDate')?.invalid && playerForm.get('birthDate')?.touched) {
+                <div class="form-error-message">
+                    <p>La date de naissance est obligatoire !</p>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Champ Email -->
+        <div class="form-group">
+            <div class="label-group">
+                <label for="email">Email</label>
+            </div>
+            <div class="input-group">
+                <input id="email" type="email" formControlName="email" />
+                @if (playerForm.get('email')?.invalid && playerForm.get('email')?.touched) {
+                <div class="form-error-message">
+                    @if (playerForm.get('email')?.errors?.['required']) {
+                    <p>L'email est obligatoire !</p>
+                    }
+                    @if (playerForm.get('email')?.errors?.['email']) {
+                    <p>Veuillez entrer une adresse email valide !</p>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Champ Mot de passe -->
+        <div class="form-group">
+            <div class="label-group">
+                <label for="password">Mot de passe</label>
+            </div>
+            <div class="input-group">
+                <input id="password" type="password" formControlName="password" />
+                @if (playerForm.get('password')?.invalid && playerForm.get('password')?.touched) {
+                <div class="form-error-message">
+                    <p>{{ getPasswordErrorMessage() }}</p>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Champ Personnage préféré -->
+        <div class="form-group">
+            <div class="label-group">
+                <label for="favoriteCharacter">Personnage préféré</label>
+            </div>
+            <div class="input-group">
+                <select id="favoriteCharacter" formControlName="favoriteCharacter">
+                    <option value="" disabled selected>Choisir un personnage</option>
+                    @for (character of characters; track character.id) {
+                        <option [value]="character.id">
+                            {{ character.name }}
+                        </option>
+                    }
+                </select>
+                @if (playerForm.get('favoriteCharacter')?.invalid && playerForm.get('favoriteCharacter')?.touched) {
+                    <div class="form-error-message">
+                        <p>Vous devez choisir un personnage préféré !</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Bouton de soumission -->
+        <button type="submit" [disabled]="playerForm.invalid">
+            <div class="submit-left-part">
+                <div class="submit-circle">
+                    @if (!playerForm.invalid) {
+                    <i class="fas fa-check"></i>
+                    }
+                    @if (playerForm.invalid) {
+                    <i class="fas fa-times"></i>
+                    }
+                </div>
+            </div>
+            <div class="submit-right-part">
+                Créer
+            </div>
+        </button>
+    </form>
+</div>

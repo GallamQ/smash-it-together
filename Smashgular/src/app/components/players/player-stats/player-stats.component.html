@@ -1,0 +1,21 @@
+<div class="player-stats">
+    <div class="home-button" (click)="navigateToPlayersList()">
+        <p>&#8617;</p>
+    </div>
+    
+    <h1>Statistiques de {{ playerStats?.username }}</h1>
+
+    @if (playerStats) {
+        <div>
+            <p><strong>Prénom :</strong> {{ playerStats.firstName }}</p>
+            <p><strong>Nom :</strong> {{ playerStats.lastName }}</p>
+            <p><strong>Date de naissance :</strong> {{ playerStats.birthDate }}</p>
+            <p><strong>Taux de victoire :</strong> {{ playerStats.winRate }}%</p>
+            <p><strong>Personnage favori :</strong> {{ playerStats.favoriteCharacter || 'Non défini' }}</p>
+        </div>
+    } @else {
+        <div>
+            <p>Chargement des statistiques...</p>
+        </div>
+    }
+</div>
